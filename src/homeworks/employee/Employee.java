@@ -1,20 +1,20 @@
 package homeworks.employee;
 
+import java.util.Objects;
+
 public class Employee {
     private String name;
     private String surname;
     private String employeeID;
     private double salary;
-    private String company;
+    private Company company;
     private String position;
 
-    // Пустой конструктор
     public Employee() {
     }
 
-    // Конструктор со всеми полями
     public Employee(String name, String surname, String employeeID,
-                    double salary, String company, String position) {
+                    double salary, Company company, String position) {
         this.name = name;
         this.surname = surname;
         this.employeeID = employeeID;
@@ -23,7 +23,6 @@ public class Employee {
         this.position = position;
     }
 
-    // Getters and Setters
     public String getName() {
         return name;
     }
@@ -56,11 +55,11 @@ public class Employee {
         this.salary = salary;
     }
 
-    public String getCompany() {
+    public Company getCompany() {
         return company;
     }
 
-    public void setCompany(String company) {
+    public void setCompany(Company company) {
         this.company = company;
     }
 
@@ -72,31 +71,25 @@ public class Employee {
         this.position = position;
     }
 
-    // Два сотрудника считаются равными, если совпадает employeeID
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
         Employee employee = (Employee) o;
-        return employeeID != null && employeeID.equals(employee.employeeID);
+        return Objects.equals(employeeID, employee.employeeID);
     }
 
     @Override
     public int hashCode() {
-        return employeeID == null ? 0 : employeeID.hashCode();
+        return Objects.hash(employeeID);
     }
 
     @Override
     public String toString() {
-        return "Name: " + name + "\n" +
-                "Surname: " + surname + "\n" +
-                "Employee ID: " + employeeID + "\n" +
-                "Salary: " + salary + "\n" +
-                "Company: " + company + "\n" +
-                "Position: " + position;
+        return "Employee ID: " + employeeID +
+                "\nName: " + name + " " + surname +
+                "\nSalary: " + salary +
+                "\nPosition: " + position +
+                "\nCompany: " + (company != null ? company.getName() : "No company");
     }
 }
